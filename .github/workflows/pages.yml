@@ -28,7 +28,9 @@ jobs:
       - name: Install
         run: pnpm install --frozen-lockfile
       - name: Build docs
-        run: pnpm --filter docs build
+        # The trailing dots build workspace dependencies first. @vislab/react
+        # is imported from dist/, which does not exist until its build runs.
+        run: pnpm --filter docs... build
         env:
           VISLAB_BASE: /vislab
           VISLAB_SITE_URL: https://mohitmishra786.github.io/vislab
